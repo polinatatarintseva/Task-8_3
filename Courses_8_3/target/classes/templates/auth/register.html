@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Регистрация - Courses App</title>
+    <link rel="stylesheet" th:href="@{/css/theme.css}"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="auth-container">
+    <div class="auth-card">
+        <h1>Создать аккаунт</h1>
+        <p class="subtitle">Заполните форму для регистрации</p>
+        
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+        
+        <form method="post" th:action="@{/register}" class="auth-form">
+            <label>
+                Имя пользователя
+                <input type="text" name="username" required autofocus placeholder="Введите имя пользователя">
+            </label>
+            
+            <label>
+                Пароль
+                <input type="password" name="password" required placeholder="Введите пароль">
+            </label>
+            
+            <button class="btn" type="submit">Создать аккаунт</button>
+        </form>
+        
+        <p class="auth-link">
+            Уже есть аккаунт? <a th:href="@{/login}">Войти</a>
+        </p>
+    </div>
+</div>
+</body>
+</html>

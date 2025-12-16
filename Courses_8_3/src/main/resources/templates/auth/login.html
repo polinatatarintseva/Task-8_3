@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Вход - Courses App</title>
+    <link rel="stylesheet" th:href="@{/css/theme.css}"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="auth-container">
+    <div class="auth-card">
+        <h1>Добро пожаловать</h1>
+        <p class="subtitle">Войдите в свой аккаунт для продолжения</p>
+        
+        <div th:if="${param.error}" class="alert alert-error">
+            Неверные учетные данные. Пожалуйста, попробуйте снова.
+        </div>
+        
+        <div th:if="${param.logout}" class="alert alert-success">
+            Вы успешно вышли из системы.
+        </div>
+        
+        <div th:if="${param.registered}" class="alert alert-info">
+            Регистрация прошла успешно! Теперь вы можете войти.
+        </div>
+        
+        <form method="post" th:action="@{/login}" class="auth-form">
+            <label>
+                Имя пользователя
+                <input type="text" name="username" required autofocus placeholder="Введите имя пользователя">
+            </label>
+            
+            <label>
+                Пароль
+                <input type="password" name="password" required placeholder="Введите пароль">
+            </label>
+            
+            <button class="btn" type="submit">Войти</button>
+        </form>
+        
+        <p class="auth-link">
+            Нет аккаунта? <a th:href="@{/register}">Зарегистрироваться</a>
+        </p>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{fragments/layout :: layout('Курсы', ~{::section})}">
+<section>
+    <div class="courses-header">
+        <h1>📚 Курсы</h1>
+        <div sec:authorize="hasRole('ADMIN')">
+            <button class="btn btn-primary" onclick="document.getElementById('add-course-form').scrollIntoView({behavior: 'smooth'})">
+                ➕ Добавить курс
+            </button>
+        </div>
+    </div>
+
+    <div th:if="${courses != null and !courses.isEmpty()}">
+        <div class="courses-grid">
+            <div class="course-card" th:each="c : ${courses}">
+                <div class="course-card-header">
+                    <h3 class="course-card-title" th:text="${c.title}">Название курса</h3>
+                    <span class="course-card-id" th:text="'#' + ${c.id}">#1</span>
+                </div>
+                <div class="course-card-info">
+                    <div class="course-info-item">
+                        <strong>👨‍🏫 Преподаватель:</strong>
+                        <span th:text="${c.teacher}">Имя преподавателя</span>
+                    </div>
+                    <div class="course-info-item">
+                        <strong>⏱️ Часы:</strong>
+                        <span th:text="${c.hours} + ' часов'">0 часов</span>
+                    </div>
+                </div>
+                <div class="course-card-actions" sec:authorize="hasRole('ADMIN')">
+                    <a class="btn btn-primary btn-sm" th:href="@{|/courses/${c.id}/edit|}">
+                        ✏️ Редактировать
+                    </a>
+                    <form th:action="@{|/courses/${c.id}/delete|}" method="post" style="display:inline">
+                        <button class="btn btn-danger btn-sm" type="submit" 
+                                onclick="return confirm('Вы уверены, что хотите удалить этот курс?')">
+                            🗑️ Удалить
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:if="${courses == null or courses.isEmpty()}" class="empty-state">
+        <h3>Пока нет курсов</h3>
+        <p>Начните с добавления первого курса</p>
+    </div>
+
+    <div sec:authorize="hasRole('ADMIN')" id="add-course-form">
+        <div class="form-card">
+            <h2>➕ Добавить новый курс</h2>
+
+            <form th:action="@{/courses}" method="post" th:object="${course}" class="form-grid">
+                <label>
+                    Название курса
+                    <input type="text" th:field="*{title}" required placeholder="Введите название курса">
+                </label>
+                
+                <label>
+                    Преподаватель
+                    <input type="text" th:field="*{teacher}" required placeholder="Введите имя преподавателя">
+                </label>
+                
+                <label>
+                    Количество часов
+                    <input type="number" min="1" th:field="*{hours}" required placeholder="Введите количество часов">
+                </label>
+                
+                <button class="btn btn-primary" type="submit">💾 Сохранить курс</button>
+            </form>
+        </div>
+    </div>
+</section>
+</html>

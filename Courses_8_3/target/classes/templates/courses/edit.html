@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout('Редактировать курс', ~{::section})}">
+<section>
+    <div class="courses-header">
+        <h1>✏️ Редактировать курс</h1>
+        <a class="btn btn-secondary" th:href="@{/courses}">← Назад к списку</a>
+    </div>
+
+    <div class="form-card">
+        <form th:action="@{|/courses/${course.id}|}" method="post" th:object="${course}" class="form-grid">
+            <div th:if="${#fields.hasErrors('*')}" class="alert alert-error">
+                <p>Пожалуйста, исправьте ошибки в форме</p>
+            </div>
+            
+            <label>
+                Название курса
+                <input type="text" th:field="*{title}" required placeholder="Введите название курса">
+                <span th:if="${#fields.hasErrors('title')}" th:errors="*{title}" style="color: var(--danger); font-size: 0.85rem; margin-top: 0.25rem;"></span>
+            </label>
+
+            <label>
+                Преподаватель
+                <input type="text" th:field="*{teacher}" required placeholder="Введите имя преподавателя">
+                <span th:if="${#fields.hasErrors('teacher')}" th:errors="*{teacher}" style="color: var(--danger); font-size: 0.85rem; margin-top: 0.25rem;"></span>
+            </label>
+
+            <label>
+                Количество часов
+                <input type="number" min="1" th:field="*{hours}" required placeholder="Введите количество часов">
+                <span th:if="${#fields.hasErrors('hours')}" th:errors="*{hours}" style="color: var(--danger); font-size: 0.85rem; margin-top: 0.25rem;"></span>
+            </label>
+
+            <div style="display: flex; gap: 1rem; margin-top: 0.5rem;">
+                <button class="btn btn-primary" type="submit">💾 Сохранить изменения</button>
+                <a class="btn btn-secondary" th:href="@{/courses}">Отмена</a>
+            </div>
+        </form>
+    </div>
+</section>
+</html>
